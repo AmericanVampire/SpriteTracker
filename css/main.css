@@ -1828,33 +1828,30 @@ body[data-season="treasure-hunters"] .seasonMenu summary{
 .variantToggle[data-disabled="true"] small{
     color:var(--disabled-red);
 }
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="base"]:not([data-disabled="true"]){
-    background:linear-gradient(180deg, #fffefa 0%, #dededb 48%, #a9aaa8 100%);
-    color:#191a1b;
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="base"]:not([data-disabled="true"]){
+    background:linear-gradient(180deg, #f5f5f1 0%, #dedfdd 48%, #b9bdc1 100%);
+    color:#1b2026;
 }
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="fortune"]:not([data-disabled="true"]){
-    background:
-        repeating-conic-gradient(from 25deg at 35% 45%, rgba(255,238,219,.22) 0deg 40deg, rgba(61,12,27,.18) 40deg 85deg, transparent 85deg 125deg),
-        linear-gradient(125deg, #47151f 0%, #a83f45 28%, #ecc9b2 43%, #a63b47 57%, #632532 78%, #d5b6a6 100%);
-    color:#fff8f0;
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="fortune"]:not([data-disabled="true"]){
+    background:linear-gradient(180deg, #ad756e 0%, #965659 52%, #743e48 100%);
+    color:#fff8f5;
 }
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="cursed"]:not([data-disabled="true"]){
-    background:linear-gradient(115deg, #17191c 0%, #514233 16%, #6e536b 29%, #2c5550 43%, #71838a 51%, #37304c 61%, #635137 77%, #191c20 100%);
-    color:#fff8f0;
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="cursed"]:not([data-disabled="true"]){
+    background:linear-gradient(115deg, #625d59 0%, #6b626f 32%, #596d6a 65%, #53575e 100%);
+    color:#faf8f4;
 }
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="fortune"]:not([data-disabled="true"])::before,
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="cursed"]:not([data-disabled="true"])::before{
-    background:linear-gradient(180deg, rgba(255,255,255,.18), transparent 48%, rgba(0,0,0,.32));
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="gold"]:not([data-disabled="true"]){
+    background:linear-gradient(180deg, #fff19b 0%, #e2bd57 48%, #b88929 100%);
+    color:#211a0c;
+}
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="fortune"]:not([data-disabled="true"])::before,
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="cursed"]:not([data-disabled="true"])::before{
+    background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.06) 50%, rgba(0,0,0,.1));
     mix-blend-mode:normal;
 }
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="fortune"]:not([data-disabled="true"]) small,
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="cursed"]:not([data-disabled="true"]) small{
-    color:#fff8f0;
-    text-shadow:0 1px 3px #171114;
-}
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="fortune"] span,
-body[data-season="treasure-hunters"] .siteShell .variantToggle[data-variant-type="cursed"] span{
-    text-shadow:0 1px 3px #171114;
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="fortune"]:not([data-disabled="true"]) small,
+body[data-season="treasure-hunters"] .variantToggle[data-variant-type="cursed"]:not([data-disabled="true"]) small{
+    color:#f0e9e5;
 }
 .spriteRow{
     padding:10px 0;
