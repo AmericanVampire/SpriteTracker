@@ -609,15 +609,17 @@ function renderTracker(){
             <details class="seasonMenu">
                 <summary>
                     <span class="seasonSummaryLabel">
-                        <small>${seasonPickerChapter(season)}</small>
-                        <b>${seasonPickerLabel(season)}</b>
+                        <b>CHAPTERS</b>
                     </span>
                 </summary>
                 <div class="seasonMenuPanel">
-                    ${SEASONS.map(item=>`
-                        <button type="button" data-season="${item.id}" data-active="${item.id === state.seasonId}">
-                            ${seasonPickerLabel(item)}
-                        </button>
+                    ${[...new Set(SEASONS.map(item=>item.chapter))].map(chapter=>`
+                        <div class="menuGroupLabel">${chapter.toUpperCase()}</div>
+                        ${SEASONS.filter(item=>item.chapter === chapter).map(item=>`
+                            <button type="button" data-season="${item.id}" data-active="${item.id === state.seasonId}">
+                                ${seasonPickerLabel(item)}
+                            </button>
+                        `).join("")}
                     `).join("")}
                 </div>
             </details>
@@ -1533,7 +1535,12 @@ function buildImageExportSheet(){
     const sticky = document.createElement("div");
     sticky.className = "trackerSticky";
     sticky.appendChild(document.querySelector(".statsDeck").cloneNode(true));
-    sticky.appendChild(els.gridHeader.cloneNode(true));
+    const exportHeader = els.gridHeader.cloneNode(true);
+    exportHeader.querySelector(".seasonSummaryLabel").innerHTML = `
+        <small>${seasonPickerChapter(season)}</small>
+        <b>${seasonPickerLabel(season)}</b>
+    `;
+    sticky.appendChild(exportHeader);
     deck.appendChild(sticky);
     deck.appendChild(mobile ? buildMobileImageExportGrid(season) : els.trackerGrid.cloneNode(true));
     sheet.appendChild(deck);
