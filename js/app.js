@@ -1,6 +1,6 @@
 const state = {
     profile:null,
-    seasonId:"treasure-hunters",
+    seasonId:"infinite",
     loading:true,
     searchQuery:""
 };
@@ -11,7 +11,7 @@ let dialogPageScroll = null;
 const PAYPAL_DONATE_URL = "https://www.paypal.com/ncp/payment/YFKSSWL424586";
 const DISCORD_INVITE_URL = "https://discord.com/invite/yBG6A6bf4W";
 const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9pc2c5hx0tdk";
-const APP_NOTICE_STORAGE_KEY = "sprite-tracker-app-notice-v10";
+const APP_NOTICE_STORAGE_KEY = "sprite-tracker-app-notice-v11";
 
 const els = {
     topBar:document.querySelector(".topBar"),
@@ -452,6 +452,18 @@ function renderDropTimer(now = new Date()){
     ];
     events.forEach(event=>{
         if(!event.panel || !event.countdown || !event.date){
+            return;
+        }
+        if(event.schedule.cadence === "announced"){
+            const parts = easternDateParts(now);
+            const today = `${parts.year}-${String(parts.month).padStart(2,"0")}-${String(parts.day).padStart(2,"0")}`;
+            event.panel.dataset.active = "false";
+            event.countdown.textContent = today <= event.schedule.releaseDate
+                ? new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",timeZone:"UTC"}).format(new Date(`${event.schedule.releaseDate}T12:00:00Z`)).toUpperCase()
+                : "CHECK CALENDAR";
+            event.date.textContent = today <= event.schedule.releaseDate
+                ? "Returning Sprites · time not announced"
+                : "See the in-game Sprite Release Calendar";
             return;
         }
         const status = weeklyEventState(event.schedule,now);
@@ -980,6 +992,23 @@ function showAppNotice(){
                     </svg>
                 </div>
                 <div class="notificationContent">
+                    <span class="notificationMeta">Chapter 8 Season 1 · December 6</span>
+                    <strong>Infinite has arrived</strong>
+                    <p>Track 13 Sprite families and 24 collectible forms, including ten new Sprites, Infinite variants, Out of Time Nox, and the returning Water, Ghost, and Peeky Peely.</p>
+                    <p>Treasure Hunters is now an archived season. All previous profiles, Sprite progress, and settings are preserved.</p>
+                    <p>Air, Seven, Aura, and Zero Point are announced for December 12. The Sprite drop panel follows announced dates rather than last season's Sunday schedule.</p>
+                </div>
+            </article>
+            <article class="notificationCard">
+                <div class="notificationIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 5h14v14H5z"></path>
+                        <path d="M9 9h6"></path>
+                        <path d="M9 13h6"></path>
+                        <path d="M9 17h4"></path>
+                    </svg>
+                </div>
+                <div class="notificationContent">
                     <span class="notificationMeta">November 22 Sprite Update</span>
                     <strong>Ready for Sir Oscar and Gold Sprites</strong>
                     <p>Prepare for the November 22 drop with Sir Oscar the Second in Base, Fortune, Cursed, and Gold, plus Gold variants for 13 existing Sprite families.</p>
@@ -1171,7 +1200,7 @@ function showTrackerInfo(){
                     </article>
                     <article>
                         <strong>Weekly Events</strong>
-                        <p>The timers track Mastery Monday and the next Sunday Sprite release, both beginning at 9:00 AM ET.</p>
+                        <p>Mastery Monday runs from Monday at 9:00 AM until Tuesday at 9:00 AM ET. Infinite Sprite arrivals follow the announced Sprite Release Calendar.</p>
                     </article>
                     <article>
                         <strong>Exports</strong>
@@ -1747,6 +1776,12 @@ function variantColor(variantId){
     if(variantId === "cursed"){
         return "#66d5d2";
     }
+    if(variantId === "infinite"){
+        return "#a4edf2";
+    }
+    if(variantId === "out-of-time"){
+        return "#d3b8ff";
+    }
     return "#eef4ff";
 }
 
@@ -1824,6 +1859,11 @@ async function renderMobileExportCanvasBlob(){
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#211e1b";
     ctx.fillRect(0,0,width,height);
+    if(season.id === "infinite"){
+        const background = await loadCanvasImage("assets/infinite-map.webp");
+        const scale = Math.max(width / background.naturalWidth,height / background.naturalHeight);
+        ctx.drawImage(background,(width - background.naturalWidth * scale) / 2,0,background.naturalWidth * scale,background.naturalHeight * scale);
+    }
     const title = await loadCanvasImage("assets/sprite-tracker-title-season5.png");
     const imageEntries = await Promise.all(season.sprites.map(async sprite=>[
         sprite.id,
@@ -1844,6 +1884,8 @@ async function renderMobileExportCanvasBlob(){
             bountyhunter:["#ff9eb0","#dc4567","#7d1737"],
             tricktreat:["#ffd067","#f47b20","#55206f"],
             quack:["#f7e9ff","#c083ec","#704298"],
+            infinite:["#d5e7ed","#a9cddc","#be9faf"],
+            "out-of-time":["#c5b2e2","#8571a7","#545080"],
             fortune:["#fff4aa","#efbd3b","#8f5a12"],
             cursed:["#b9fff2","#42c6c5","#155b73"]
         };
@@ -2073,7 +2115,7 @@ async function openProfileChooser(){
         button.textContent = profile;
         button.addEventListener("click",async()=>{
             state.profile = await SpriteStore.openProfile(profile);
-            state.seasonId = state.profile.activeSeasonId || "treasure-hunters";
+            state.seasonId = state.profile.activeSeasonId || "infinite";
             await SpriteStore.setStartupProfile(state.profile.profileName);
             els.dialog.close();
             render();
@@ -2091,7 +2133,7 @@ async function importProfile(file){
         profile.profileName = `${profile.profileName} Imported`;
     }
     state.profile = await SpriteStore.saveProfile(profile);
-    state.seasonId = state.profile.activeSeasonId || "treasure-hunters";
+    state.seasonId = state.profile.activeSeasonId || "infinite";
     await SpriteStore.setStartupProfile(state.profile.profileName);
     render();
 }
@@ -2176,7 +2218,7 @@ function bindControls(){
     document.getElementById("newProfileButton").addEventListener("click",()=>{
         promptDialog("New Profile","Profile name","",async(name)=>{
             state.profile = await SpriteStore.createProfile(name);
-            state.seasonId = "treasure-hunters";
+            state.seasonId = "infinite";
             await SpriteStore.setStartupProfile(name);
             render();
         });
@@ -2340,7 +2382,7 @@ async function init(){
     if(startup){
         try{
             state.profile = await SpriteStore.openProfile(startup);
-            state.seasonId = state.profile.activeSeasonId || "treasure-hunters";
+            state.seasonId = state.profile.activeSeasonId || "infinite";
             await SpriteStore.setStartupProfile(state.profile.profileName);
         }
         catch(error){
@@ -2358,7 +2400,7 @@ async function init(){
         if(profileName){
             try{
                 state.profile = await SpriteStore.openProfile(profileName);
-                state.seasonId = state.profile.activeSeasonId || "treasure-hunters";
+                state.seasonId = state.profile.activeSeasonId || "infinite";
                 await SpriteStore.setStartupProfile(state.profile.profileName);
             }
             catch(error){

@@ -3012,6 +3012,36 @@ body:not([data-season="treasure-hunters"])::before{
 body:not([data-season="treasure-hunters"])::after{
     display:none;
 }
+body[data-season="infinite"]::before{
+    background:url("../assets/infinite-map.webp") center top / cover no-repeat;
+    opacity:1;
+}
+body[data-season="infinite"] .variantToggle[data-variant-type="base"]:not([data-disabled="true"]){
+    background:linear-gradient(180deg, #f5f5f1, #dedfdd 48%, #b9bdc1);
+    color:#1b2026;
+}
+body[data-season="infinite"] .variantToggle[data-variant-type="infinite"]:not([data-disabled="true"]){
+    background:linear-gradient(115deg, #d5e7ed, #a9cddc 52%, #be9faf);
+    color:#172536;
+}
+body[data-season="infinite"] .variantToggle[data-variant-type="out-of-time"]:not([data-disabled="true"]){
+    background:linear-gradient(180deg, #c5b2e2, #8571a7 52%, #545080);
+    color:#fff;
+}
+body[data-season="infinite"] .variantToggle[data-variant-type="infinite"] small{
+    color:#263747;
+}
+body[data-season="infinite"] .variantToggle[data-variant-type="out-of-time"] small{
+    color:#f5efff;
+}
+.spriteCard[data-variant-type="infinite"] .spriteVariantName,
+.mobileExportSprite[data-variant-type="infinite"] .mobileExportVariant{
+    color:#a4edf2;
+}
+.spriteCard[data-variant-type="out-of-time"] .spriteVariantName,
+.mobileExportSprite[data-variant-type="out-of-time"] .mobileExportVariant{
+    color:#d3b8ff;
+}
 .scanlines{
     display:none;
 }
@@ -3454,6 +3484,9 @@ body{
 body[data-season="treasure-hunters"] .stickyGapGuard{
     background-image:url("../assets/season-5-map-v3.webp");
 }
+body[data-season="infinite"] .stickyGapGuard{
+    background-image:url("../assets/infinite-map.webp");
+}
 dialog{
     padding:0;
     border:1px solid rgba(240,199,82,.48);
@@ -3633,6 +3666,7 @@ dialog:has(.notificationsPanel) #dialogContent{
     .siteShell .topBar,
     .siteShell .statsDeck,
     body[data-season="treasure-hunters"] .siteShell .spriteRow,
+    body[data-season="infinite"] .siteShell .spriteRow,
     .siteShell .familyCell{
         -webkit-backdrop-filter:none;
         backdrop-filter:none;
@@ -3881,6 +3915,9 @@ body.exportingImage .siteShell{
 }
 body[data-season="treasure-hunters"] .imageExportSheet{
     background-image:linear-gradient(rgba(24,22,20,.16),rgba(24,22,20,.16)),url("../assets/season-5-map-v3.webp");
+}
+body[data-season="infinite"] .imageExportSheet{
+    background-image:url("../assets/infinite-map.webp");
 }
 .imageExportSheet .exportBrand{
     border:1px solid rgba(240,199,82,.58);

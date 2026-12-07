@@ -87,7 +87,7 @@ const SpriteStore = (() => {
             created:profile.created || now,
             lastOpened:now,
             version:APP_VERSION,
-            activeSeasonId:profile.activeSeasonId || "treasure-hunters",
+            activeSeasonId:profile.activeSeasonId || "infinite",
             seasons:profile.seasons || {},
             lobbyHacks:profile.lobbyHacks || {},
             sprites:profile.sprites || {},
