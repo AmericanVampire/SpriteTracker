@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-07T02:30:35Z",
+  "updatedAt": "2026-12-31T00:34:25Z",
   "spriteDropTimer": {
     "enabled": true,
     "label": "Next Sprite Drop",
     "cadence": "announced",
-    "releaseDate": "2026-12-12",
-    "note": "Returning Sprites on December 12; release time not announced."
+    "releaseDate": "2027-01-08",
+    "note": "Next announced Sprite rotation: January 8; release time not announced."
   },
   "lobbyHackGroups": [
     {

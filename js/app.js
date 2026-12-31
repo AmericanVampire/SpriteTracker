@@ -11,7 +11,7 @@ let dialogPageScroll = null;
 const PAYPAL_DONATE_URL = "https://www.paypal.com/ncp/payment/YFKSSWL424586";
 const DISCORD_INVITE_URL = "https://discord.com/invite/yBG6A6bf4W";
 const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9pc2c5hx0tdk";
-const APP_NOTICE_STORAGE_KEY = "sprite-tracker-app-notice-v11";
+const APP_NOTICE_STORAGE_KEY = "sprite-tracker-app-notice-v12";
 
 const els = {
     topBar:document.querySelector(".topBar"),
@@ -462,7 +462,7 @@ function renderDropTimer(now = new Date()){
                 ? new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",timeZone:"UTC"}).format(new Date(`${event.schedule.releaseDate}T12:00:00Z`)).toUpperCase()
                 : "CHECK CALENDAR";
             event.date.textContent = today <= event.schedule.releaseDate
-                ? "Returning Sprites · time not announced"
+                ? "Sprite rotation · time not announced"
                 : "See the in-game Sprite Release Calendar";
             return;
         }
@@ -984,6 +984,23 @@ function showAppNotice(){
     markAppNoticeRead();
     showDialog("Notifications",`
         <div class="notificationsPanel">
+            <article class="notificationCard">
+                <div class="notificationIcon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 5h14v14H5z"></path>
+                        <path d="M9 9h6"></path>
+                        <path d="M9 13h6"></path>
+                        <path d="M9 17h4"></path>
+                    </svg>
+                </div>
+                <div class="notificationContent">
+                    <span class="notificationMeta">December 30 · Winterfest Update</span>
+                    <strong>Winterfest Sprites and Frozen variants</strong>
+                    <p>Pepp, Chiri, Snowbud, and Glitch are now included in Base, Infinite, and Frozen forms. All fourteen new Chapter 8 families have Frozen variants, which improve the chance of Legendary loot from Chests.</p>
+                    <p>Air, Seven, Aura, and Zero Point have returned alongside Water, Ghost, and Peeky Peely, with their released older variants. Chapter 8 Season 1 now tracks 21 families and 83 collectibles.</p>
+                    <p>The next announced rotation is January 8. Current returning Chapter 7 Season 3 Sprites are scheduled to leave that rotation; your saved collection and archives remain intact.</p>
+                </div>
+            </article>
             <article class="notificationCard">
                 <div class="notificationIcon" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
@@ -1851,7 +1868,7 @@ function drawRarity(ctx,rarity,x,y,width){
 async function renderMobileExportCanvasBlob(){
     const season = activeSeason();
     const stats = calculateStats();
-    const width = 1520;
+    const width = season.id === "infinite" ? 2320 : 1520;
     const outerX = 18;
     const contentWidth = width - (outerX * 2);
     const familyWidth = 240;
@@ -1891,6 +1908,14 @@ async function renderMobileExportCanvasBlob(){
             bountyhunter:["#ff9eb0","#dc4567","#7d1737"],
             tricktreat:["#ffd067","#f47b20","#55206f"],
             quack:["#f7e9ff","#c083ec","#704298"],
+            ...(season.id === "infinite" ? {
+                gummy:["#ffa6ec","#f252bc","#cf1678"],
+                galaxy:["#a386ff","#6848e5","#28158a"],
+                holofoil:["#ffffff","#c8fbff","#69c3ef"],
+                cube:["#251a39","#4a2874","#8b3ff1"],
+                gem:["#eefdff","#aceeff","#58bfea"]
+            } : {}),
+            frozen:["#effaff","#c6e5ed","#8cb9ce"],
             infinite:["#d5e7ed","#a9cddc","#be9faf"],
             "out-of-time":["#c5b2e2","#8571a7","#545080"],
             fortune:["#fff4aa","#efbd3b","#8f5a12"],

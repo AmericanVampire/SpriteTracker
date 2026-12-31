@@ -4,8 +4,8 @@ const SPRITE_DROP_TIMER = {
     enabled:true,
     label:"Next Sprite Drop",
     cadence:"announced",
-    releaseDate:"2026-12-12",
-    note:"Returning Sprites on December 12; release time not announced."
+    releaseDate:"2027-01-08",
+    note:"Next announced Sprite rotation: January 8; release time not announced."
 };
 
 const LOBBY_HACK_GROUPS = [
@@ -196,23 +196,33 @@ const TREASURE_HUNTERS_FAMILIES = [
 const INFINITE_VARIANTS = [
     { id:"base", label:"Base" },
     { id:"infinite", label:"Infinite", prefix:"infinite-", bonus:"Passively gains Sprite Dust every few seconds while in Infinite POIs." },
-    { id:"out-of-time", label:"Out of Time", prefix:"out-of-time-", bonus:"Passively gains Sprite Dust every few seconds while in Infinite POIs." }
+    { id:"out-of-time", label:"Out of Time", prefix:"out-of-time-", bonus:"Passively gains Sprite Dust every few seconds while in Infinite POIs." },
+    { id:"frozen", label:"Frozen", prefix:"frozen-", bonus:"Increases the chance of finding Legendary loot when opening Chests." },
+    ...VARIANTS.filter(variant=>variant.id !== "normal")
 ];
 
 const INFINITE_FAMILIES = [
-    { name:"Nox", rarity:"Legendary", ability:"Reduces cooldown and recharge times. The reduction increases with each Level Up.", variants:["base","infinite","out-of-time"] },
-    { name:"Specks", rarity:"Rare", ability:"Other Sprites in your inventory receive a share of the Sprite XP you earn. The share increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Stitchup", rarity:"Rare", ability:"Increases healing from healing effects. The bonus increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Fixem", rarity:"Rare", ability:"Vehicles you ride have more health and use fuel more slowly. Extra vehicle health increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Burdie", rarity:"Epic", ability:"Nearby allies receive a share of healing consumables you use. The shared amount increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Durrry", rarity:"Epic", ability:"Can find food when looting containers, and food provides extra healing. The chance increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Maddival", rarity:"Epic", ability:"Spawns a Shield Bubble Jr. when your shield breaks. Bubble duration increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Cammo", rarity:"Legendary", ability:"Grants ammo on each Level Up. At max level, eliminations also grant ammo.", variants:["base","infinite"] },
-    { name:"Dirk", rarity:"Legendary", ability:"Crouching for a few seconds grants temporary cloak. Cloak duration increases with each Level Up.", variants:["base","infinite"] },
-    { name:"Fin", rarity:"Mythic", ability:"At max level while you are an Infinite, allows two Infinite-rarity items. Eliminating another Infinite raises this Sprite to max level.", variants:["base","infinite"] },
-    { name:"Water", rarity:"Rare", ability:"Restores shields while in water for you and nearby squadmates.", variants:["base"], image:"sprites/S3/water-sprite.webp" },
-    { name:"Ghost", rarity:"Epic", ability:"Reloading grants temporary cloak. Cloak duration increases with each Level Up.", variants:["base"], image:"sprites/S3/ghost-sprite.webp" },
-    { name:"Peeky Peely", rarity:"Legendary", ability:"Marks nearby rare Sprite variants and enemies carrying them, while also revealing your location.", variants:["base"], image:"sprites/S3/peely-sprite.webp" }
+    { name:"Nox", rarity:"Legendary", ability:"Reduces cooldown and recharge times. The reduction increases with each Level Up.", variants:["base","infinite","out-of-time","frozen"] },
+    { name:"Specks", rarity:"Rare", ability:"Other Sprites in your inventory receive a share of the Sprite XP you earn. The share increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Stitchup", rarity:"Rare", ability:"Increases healing from healing effects. The bonus increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Fixem", rarity:"Rare", ability:"Vehicles you ride have more health and use fuel more slowly. Extra vehicle health increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Burdie", rarity:"Epic", ability:"Nearby allies receive a share of healing consumables you use. The shared amount increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Durrry", rarity:"Epic", ability:"Can find food when looting containers, and food provides extra healing. The chance increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Maddival", rarity:"Epic", ability:"Spawns a Shield Bubble Jr. when your shield breaks. Bubble duration increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Cammo", rarity:"Legendary", ability:"Grants ammo on each Level Up. At max level, eliminations also grant ammo.", variants:["base","infinite","frozen"] },
+    { name:"Dirk", rarity:"Legendary", ability:"Crouching for a few seconds grants temporary cloak. Cloak duration increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Fin", rarity:"Mythic", ability:"At max level while you are an Infinite, allows two Infinite-rarity items. Eliminating another Infinite raises this Sprite to max level.", variants:["base","infinite","frozen"] },
+    { name:"Pepp", rarity:"Rare", ability:"Sprinting grants the Spicy effect for a few seconds. Cooldown decreases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Chiri", rarity:"Epic", ability:"You get revived and revive allies faster. Revive speed increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Snowbud", rarity:"Legendary", ability:"Adds ice to your slide so you slide faster. Speed increases with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Glitch", rarity:"Mythic", ability:"Upgrades a random item in your inventory with each Level Up.", variants:["base","infinite","frozen"] },
+    { name:"Water", rarity:"Rare", ability:"Restores shields while in water for you and nearby squadmates.", variants:["base","gold","gummy","galaxy","holofoil","gem","quack"], legacyFamily:"Water" },
+    { name:"Ghost", rarity:"Epic", ability:"Reloading grants temporary cloak. Cloak duration increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Ghost" },
+    { name:"Peeky Peely", rarity:"Legendary", ability:"Marks nearby rare Sprite variants and enemies carrying them, while also revealing your location.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Peely" },
+    { name:"Air", rarity:"Rare", ability:"Increases sprint speed and jump height and prevents fall damage. Jump height increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Air" },
+    { name:"Seven", rarity:"Legendary", ability:"Shows enemy foot trails to your squad. Trail duration increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Seven" },
+    { name:"Aura", rarity:"Epic", ability:"Grants a Shock Rock charge after dealing enough damage to enemies. Required damage decreases with each Level Up.", variants:["base","gold","gummy","galaxy","gem"], legacyFamily:"Aura" },
+    { name:"Zero Point", rarity:"Mythic", ability:"Spawns a Shield Bubble Jr. when you use a healing item on yourself. Bubble duration increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil","cube","gem","quack"], legacyFamily:"Zero Point" }
 ];
 
 function slug(text){
@@ -291,7 +301,9 @@ function buildInfiniteSprites(){
                 ability:family.ability + (available && variant.bonus ? ` ${variant.bonus}` : ""),
                 rarity:available ? (variant.id === "base" ? family.rarity : "Special") : "N/A",
                 available,
-                image:family.image || `sprites/Infinite/${available ? variant.prefix || "" : ""}${slug(family.name)}-sprite.webp`
+                image:family.legacyFamily
+                    ? `sprites/S3/${available ? variant.prefix || "" : ""}${slug(family.legacyFamily)}-sprite.webp`
+                    : `sprites/Infinite/${available ? variant.prefix || "" : ""}${slug(family.name)}-sprite.webp`
             };
         })
     );
@@ -305,7 +317,7 @@ const SEASONS = [
         season:"Season 1",
         title:"Infinite",
         kind:"current",
-        summary:"Chapter 8 Season 1: Infinite, with new Base and Infinite Sprites, the Out of Time Nox event form, and returning Sprites.",
+        summary:"Chapter 8 Season 1: Infinite, including Winterfest Sprites, Frozen variants, Out of Time Nox, and seven returning Sprite families.",
         variants:INFINITE_VARIANTS,
         families:INFINITE_FAMILIES,
         sprites:buildInfiniteSprites()

@@ -3028,6 +3028,13 @@ body[data-season="infinite"] .variantToggle[data-variant-type="out-of-time"]:not
     background:linear-gradient(180deg, #c5b2e2, #8571a7 52%, #545080);
     color:#fff;
 }
+body[data-season="infinite"] .variantToggle[data-variant-type="frozen"]:not([data-disabled="true"]){
+    background:linear-gradient(180deg, #effaff, #c6e5ed 48%, #8cb9ce);
+    color:#172e3e;
+}
+body[data-season="infinite"] .variantToggle[data-variant-type="frozen"] small{
+    color:#263e4b;
+}
 body[data-season="infinite"] .variantToggle[data-variant-type="infinite"] small{
     color:#263747;
 }
@@ -3041,6 +3048,10 @@ body[data-season="infinite"] .variantToggle[data-variant-type="out-of-time"] sma
 .spriteCard[data-variant-type="out-of-time"] .spriteVariantName,
 .mobileExportSprite[data-variant-type="out-of-time"] .mobileExportVariant{
     color:#d3b8ff;
+}
+.spriteCard[data-variant-type="frozen"] .spriteVariantName,
+.mobileExportSprite[data-variant-type="frozen"] .mobileExportVariant{
+    color:#c5f1ff;
 }
 .scanlines{
     display:none;
@@ -3347,6 +3358,10 @@ body[data-season="infinite"] .variantToggle[data-variant-type="out-of-time"] sma
 body[data-season="runners-archive"] .siteShell{
     width:min(1782px, 100%);
     min-width:1782px;
+}
+body[data-season="infinite"] .siteShell{
+    width:min(2320px, 100%);
+    min-width:2320px;
 }
 .siteShell .spriteRow{
     gap:10px;
@@ -3679,7 +3694,8 @@ dialog:has(.notificationsPanel) #dialogContent{
     .siteShell{
         padding:0 8px 8px;
     }
-    body[data-season="runners-archive"] .siteShell{
+    body[data-season="runners-archive"] .siteShell,
+    body[data-season="infinite"] .siteShell{
         width:100%;
         min-width:0;
     }
@@ -3918,6 +3934,9 @@ body[data-season="treasure-hunters"] .imageExportSheet{
 }
 body[data-season="infinite"] .imageExportSheet{
     background-image:url("../assets/infinite-map.webp");
+}
+body[data-season="infinite"] .imageExportSheetDesktop{
+    width:2320px;
 }
 .imageExportSheet .exportBrand{
     border:1px solid rgba(240,199,82,.58);
