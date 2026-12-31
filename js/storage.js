@@ -82,7 +82,7 @@ const SpriteStore = (() => {
 
     function normalizeProfile(profile){
         const now = new Date().toISOString();
-        return {
+        const normalized = {
             profileName:String(profile.profileName || "Imported Profile").trim(),
             created:profile.created || now,
             lastOpened:now,
@@ -91,8 +91,46 @@ const SpriteStore = (() => {
             seasons:profile.seasons || {},
             lobbyHacks:profile.lobbyHacks || {},
             sprites:profile.sprites || {},
-            disabledSprites:profile.disabledSprites || {}
+            disabledSprites:profile.disabledSprites || {},
+            infiniteReturnsArchived:profile.infiniteReturnsArchived === true
         };
+        if(!normalized.infiniteReturnsArchived){
+            const source = normalized.seasons.infinite;
+            const ranks = {"not-found":0,found:1,mastered:2};
+            const returning = {water:"water",ghost:"ghost","peeky-peely":"peely",air:"air",seven:"seven",aura:"aura","zero-point":"zero-point"};
+            const archiveProgress = ()=>normalized.seasons["runners-archive"] ||= {
+                sprites:{},disabledSprites:{},disabledFamilies:{},disabledVariants:{}
+            };
+            if(source){
+                Object.entries(returning).forEach(([current,legacy])=>{
+                    VARIANTS.forEach(variant=>{
+                        const sourceId = `infinite-${current}-${variant.id === "normal" ? "base" : variant.id}`;
+                        const targetId = `legacy-${legacy}-${variant.id}`;
+                        const progress = source.sprites?.[sourceId];
+                        if(Object.hasOwn(ranks,progress)){
+                            const states = archiveProgress().sprites ||= {};
+                            if(states[targetId] === undefined || ranks[progress] > (ranks[states[targetId]] || 0)){
+                                states[targetId] = progress;
+                            }
+                        }
+                        if(Object.hasOwn(source.disabledSprites || {},sourceId)){
+                            const disabled = archiveProgress().disabledSprites ||= {};
+                            if(disabled[targetId] === undefined){
+                                disabled[targetId] = source.disabledSprites[sourceId];
+                            }
+                        }
+                    });
+                    if(Object.hasOwn(source.disabledFamilies || {},current)){
+                        const disabled = archiveProgress().disabledFamilies ||= {};
+                        if(disabled[legacy] === undefined){
+                            disabled[legacy] = source.disabledFamilies[current];
+                        }
+                    }
+                });
+            }
+            normalized.infiniteReturnsArchived = true;
+        }
+        return normalized;
     }
 
     async function getProfile(name){

@@ -197,8 +197,7 @@ const INFINITE_VARIANTS = [
     { id:"base", label:"Base" },
     { id:"infinite", label:"Infinite", prefix:"infinite-", bonus:"Passively gains Sprite Dust every few seconds while in Infinite POIs." },
     { id:"out-of-time", label:"Out of Time", prefix:"out-of-time-", bonus:"Passively gains Sprite Dust every few seconds while in Infinite POIs." },
-    { id:"frozen", label:"Frozen", prefix:"frozen-", bonus:"Increases the chance of finding Legendary loot when opening Chests." },
-    ...VARIANTS.filter(variant=>variant.id !== "normal")
+    { id:"frozen", label:"Frozen", prefix:"frozen-", bonus:"Increases the chance of finding Legendary loot when opening Chests." }
 ];
 
 const INFINITE_FAMILIES = [
@@ -215,14 +214,7 @@ const INFINITE_FAMILIES = [
     { name:"Pepp", rarity:"Rare", ability:"Sprinting grants the Spicy effect for a few seconds. Cooldown decreases with each Level Up.", variants:["base","infinite","frozen"] },
     { name:"Chiri", rarity:"Epic", ability:"You get revived and revive allies faster. Revive speed increases with each Level Up.", variants:["base","infinite","frozen"] },
     { name:"Snowbud", rarity:"Legendary", ability:"Adds ice to your slide so you slide faster. Speed increases with each Level Up.", variants:["base","infinite","frozen"] },
-    { name:"Glitch", rarity:"Mythic", ability:"Upgrades a random item in your inventory with each Level Up.", variants:["base","infinite","frozen"] },
-    { name:"Water", rarity:"Rare", ability:"Restores shields while in water for you and nearby squadmates.", variants:["base","gold","gummy","galaxy","holofoil","gem","quack"], legacyFamily:"Water" },
-    { name:"Ghost", rarity:"Epic", ability:"Reloading grants temporary cloak. Cloak duration increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Ghost" },
-    { name:"Peeky Peely", rarity:"Legendary", ability:"Marks nearby rare Sprite variants and enemies carrying them, while also revealing your location.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Peely" },
-    { name:"Air", rarity:"Rare", ability:"Increases sprint speed and jump height and prevents fall damage. Jump height increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Air" },
-    { name:"Seven", rarity:"Legendary", ability:"Shows enemy foot trails to your squad. Trail duration increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil"], legacyFamily:"Seven" },
-    { name:"Aura", rarity:"Epic", ability:"Grants a Shock Rock charge after dealing enough damage to enemies. Required damage decreases with each Level Up.", variants:["base","gold","gummy","galaxy","gem"], legacyFamily:"Aura" },
-    { name:"Zero Point", rarity:"Mythic", ability:"Spawns a Shield Bubble Jr. when you use a healing item on yourself. Bubble duration increases with each Level Up.", variants:["base","gold","gummy","galaxy","holofoil","cube","gem","quack"], legacyFamily:"Zero Point" }
+    { name:"Glitch", rarity:"Mythic", ability:"Upgrades a random item in your inventory with each Level Up.", variants:["base","infinite","frozen"] }
 ];
 
 function slug(text){
@@ -301,9 +293,7 @@ function buildInfiniteSprites(){
                 ability:family.ability + (available && variant.bonus ? ` ${variant.bonus}` : ""),
                 rarity:available ? (variant.id === "base" ? family.rarity : "Special") : "N/A",
                 available,
-                image:family.legacyFamily
-                    ? `sprites/S3/${available ? variant.prefix || "" : ""}${slug(family.legacyFamily)}-sprite.webp`
-                    : `sprites/Infinite/${available ? variant.prefix || "" : ""}${slug(family.name)}-sprite.webp`
+                image:`sprites/Infinite/${available ? variant.prefix || "" : ""}${slug(family.name)}-sprite.webp`
             };
         })
     );
@@ -317,7 +307,7 @@ const SEASONS = [
         season:"Season 1",
         title:"Infinite",
         kind:"current",
-        summary:"Chapter 8 Season 1: Infinite, including Winterfest Sprites, Frozen variants, Out of Time Nox, and seven returning Sprite families.",
+        summary:"Chapter 8 Season 1: Infinite, including Winterfest Sprites, Frozen variants, and Out of Time Nox. Returning Sprites remain in their original season archives.",
         variants:INFINITE_VARIANTS,
         families:INFINITE_FAMILIES,
         sprites:buildInfiniteSprites()

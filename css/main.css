@@ -3359,10 +3359,6 @@ body[data-season="runners-archive"] .siteShell{
     width:min(1782px, 100%);
     min-width:1782px;
 }
-body[data-season="infinite"] .siteShell{
-    width:min(2320px, 100%);
-    min-width:2320px;
-}
 .siteShell .spriteRow{
     gap:10px;
     margin-bottom:12px;
@@ -3694,8 +3690,7 @@ dialog:has(.notificationsPanel) #dialogContent{
     .siteShell{
         padding:0 8px 8px;
     }
-    body[data-season="runners-archive"] .siteShell,
-    body[data-season="infinite"] .siteShell{
+    body[data-season="runners-archive"] .siteShell{
         width:100%;
         min-width:0;
     }
@@ -3934,9 +3929,6 @@ body[data-season="treasure-hunters"] .imageExportSheet{
 }
 body[data-season="infinite"] .imageExportSheet{
     background-image:url("../assets/infinite-map.webp");
-}
-body[data-season="infinite"] .imageExportSheetDesktop{
-    width:2320px;
 }
 .imageExportSheet .exportBrand{
     border:1px solid rgba(240,199,82,.58);
