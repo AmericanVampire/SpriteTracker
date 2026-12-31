@@ -1884,7 +1884,7 @@ async function renderMobileExportCanvasBlob(){
     ctx.fillStyle = "#211e1b";
     ctx.fillRect(0,0,width,height);
     if(season.id === "infinite"){
-        const background = await loadCanvasImage("assets/infinite-map.webp");
+        const background = await loadCanvasImage("assets/infinite-cosmic-portal.png");
         const scale = Math.max(width / background.naturalWidth,height / background.naturalHeight);
         ctx.drawImage(background,(width - background.naturalWidth * scale) / 2,0,background.naturalWidth * scale,background.naturalHeight * scale);
     }

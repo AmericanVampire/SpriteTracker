@@ -3013,7 +3013,7 @@ body:not([data-season="treasure-hunters"])::after{
     display:none;
 }
 body[data-season="infinite"]::before{
-    background:url("../assets/infinite-map.webp") center top / cover no-repeat;
+    background:url("../assets/infinite-cosmic-portal.png") center top / cover no-repeat;
     opacity:1;
 }
 body[data-season="infinite"] .variantToggle[data-variant-type="base"]:not([data-disabled="true"]){
@@ -3496,7 +3496,7 @@ body[data-season="treasure-hunters"] .stickyGapGuard{
     background-image:url("../assets/season-5-map-v3.webp");
 }
 body[data-season="infinite"] .stickyGapGuard{
-    background-image:url("../assets/infinite-map.webp");
+    background-image:url("../assets/infinite-cosmic-portal.png");
 }
 dialog{
     padding:0;
@@ -3673,6 +3673,10 @@ dialog:has(.notificationsPanel) #dialogContent{
     body::before{
         min-height:100vh;
         min-height:100lvh;
+    }
+    body[data-season="infinite"]::before,
+    body[data-season="infinite"] .stickyGapGuard{
+        background-position:72% top;
     }
     .siteShell .topBar,
     .siteShell .statsDeck,
@@ -3928,7 +3932,7 @@ body[data-season="treasure-hunters"] .imageExportSheet{
     background-image:linear-gradient(rgba(24,22,20,.16),rgba(24,22,20,.16)),url("../assets/season-5-map-v3.webp");
 }
 body[data-season="infinite"] .imageExportSheet{
-    background-image:url("../assets/infinite-map.webp");
+    background-image:url("../assets/infinite-cosmic-portal.png");
 }
 .imageExportSheet .exportBrand{
     border:1px solid rgba(240,199,82,.58);
